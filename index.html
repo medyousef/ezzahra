@@ -1,395 +1,411 @@
-<!DOCTYPE HTML>
-<html>
-	<script>
-		// Smooth scroll behavior
-		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-		  anchor.addEventListener('click', function (e) {
-			e.preventDefault();
-			
-			document.querySelector(this.getAttribute('href')).scrollIntoView({
-			  behavior: 'smooth'
-			});
-		  });
-		});
-	  </script>
-	 
-
-	<head>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Cafés Ezzahra</title>
+	<title>Café Ezzahra — Torréfaction &amp; distribution de café en Tunisie</title>
+	<meta name="description" content="Café Ezzahra, maison de torréfaction basée à Sfax. Nous importons, torréfions, emballons et distribuons du café sur tout le territoire tunisien.">
+	<meta name="theme-color" content="#140c08">
 	<link rel="icon" href="images/favicon.ico">
 
-	<link href="https://fonts.googleapis.com/css?family=Cormorant+Garamond:300,300i,400,400i,500,600i,700" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css?family=Satisfy" rel="stylesheet">
-	
-	<!-- Animate.css -->
-	<link rel="stylesheet" href="css/animate.css">
-	<!-- Icomoon Icon Fonts-->
-	<link rel="stylesheet" href="css/icomoon.css">
-	<!-- Bootstrap  -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<!-- Flexslider  -->
-	<link rel="stylesheet" href="css/flexslider.css">
+	<meta property="og:title" content="Café Ezzahra — Café Tunisien">
+	<meta property="og:description" content="Votre expert en torréfaction & distribution de café en Tunisie.">
+	<meta property="og:image" content="images/web/story.jpg">
 
-	<!-- Theme style  -->
-	<link rel="stylesheet" href="css/style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 
-	<!-- Modernizr JS -->
-	<script src="js/modernizr-2.6.2.min.js"></script>
-	<!-- FOR IE9 below -->
-	<!--[if lt IE 9]>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
+	<link rel="preload" as="image" href="images/web/gallery_9.png">
+	<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
 
-	</head>
-	<body>
-	
-	<nav class="fh5co-nav" role="navigation">
-		<!-- <div class="top-menu"> -->
-			<div class="container">
-				<div class="row">
-					<div class="col-xs-12 text-center logo-wrap" id ="Accueil">
-						<div id="fh5co-logo"><a href="index.html">Café Ezzahra<span>.</span></a></div>
-					</div>
-					<button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
-						<span></span><span></span><span></span>
-					</button>
-					<div class="col-xs-12 text-center menu-1 menu-wrap">
-						<ul id="nav-menu">
-							<li><a href="#fh5co-header" title="Accueil">Accueil</a></li>
-							<li><a href="#fh5co-about">À propos</a></li>
-							<li><a href="#fh5co-featured-menu">Produits</a></li>
-							<li><a href="#fh5co-featured-testimony">Nos Services</a></li>
-							<li><a href="#fh5co-contact">Contactez-nous</a></li>
-							<li><a href="tel:+21674682009">Appelez‑Nous</a></li>
+	<div class="grain" aria-hidden="true"></div>
+	<div class="cursor-glow" aria-hidden="true"></div>
 
-						</ul>
-					</div>
-				</div>
-				
-			</div>
-		<!-- </div> -->
-	</nav>
+	<!-- ============ NAV ============ -->
+	<header class="nav" id="top">
+		<div class="nav__inner">
+			<a href="#accueil" class="brand" aria-label="Café Ezzahra — accueil">
+				<span class="brand__mark"><img src="images/web/logo.png" alt="" width="48" height="48"></span>
+				<span class="brand__name">Café Ezzahra<span class="dot">.</span></span>
+			</a>
 
-	<header id="fh5co-header" class="fh5co-cover" role="banner" style="background-image: url(images/hero_1_ezzahra.jpg);" data-stellar-background-ratio="0.5">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 text-center">
-					<div class="display-t js-fullheight">
-						<div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
-							<h1>Votre expert en torréfaction <em>&amp;</em> Distribution de café <em>en</em>  Tunisie</h1>
-						</div>
-					</div>
-				</div>
-			</div>
+			<nav class="nav__links" id="nav-menu" aria-label="Navigation principale">
+				<a href="#apropos">À propos</a>
+				<a href="#produits">Produits</a>
+				<a href="#services">Nos Services</a>
+				<a href="#contact">Contact</a>
+				<a href="tel:+21674682009" class="btn btn--sm btn--red nav__cta">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+					Appelez-nous
+				</a>
+			</nav>
+
+			<button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+				<span></span><span></span>
+			</button>
+		</div>
 	</header>
 
-	<div id="fh5co-about" class="fh5co-section">
-		<div class="container">
-			<div class="row">
-					<div class="col-12 col-md-6 img-wrap animate-box" data-animate-effect="fadeInLeft"> 
-					<img src="images/hero_1.jpg">
+	<main>
+
+		<!-- ============ HERO ============ -->
+		<section class="hero" id="accueil">
+			<div class="hero__bg" aria-hidden="true">
+				<div class="hero__photo" style="background-image:url(images/web/hero.jpg)"></div>
+				<div class="hero__glow"></div>
+				<span class="hero__arabic">قهوة الزهراء</span>
+			</div>
+
+			<div class="container hero__grid">
+				<div class="hero__copy">
+					<p class="eyebrow reveal"><span class="eyebrow__line"></span>Café Tunisien · Sfax</p>
+					<h1 class="hero__title reveal" style="--d:.1s">
+						Votre expert en <em>torréfaction</em>
+						<span class="amp">&amp;</span> distribution de café en&nbsp;Tunisie
+					</h1>
+					<p class="hero__lead reveal" style="--d:.2s">
+						De la sélection des grains à votre tasse&nbsp;: nous importons, torréfions, emballons et distribuons un café au caractère authentique.
+					</p>
+					<div class="hero__actions reveal" style="--d:.3s">
+						<a href="#produits" class="btn btn--red">
+							Découvrir nos produits
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</a>
+						<a href="#contact" class="btn btn--ghost">Nous contacter</a>
+					</div>
+
+					<ul class="hero__pillars reveal" style="--d:.4s">
+						<li><span>01</span>Import</li>
+						<li><span>02</span>Torréfaction</li>
+						<li><span>03</span>Emballage</li>
+						<li><span>04</span>Distribution</li>
+					</ul>
 				</div>
-					<div class="col-12 col-md-6 animate-box"> 
-					<div class="section-heading" >
-						<h2>À propos de nous</h2>
-						<p>Notre passion pour le café est indéniable. Nous aimons chaque aspect de ce processus, de la sélection des grains de café de haute qualité à la torréfaction experte qui révèle leurs arômes uniques. Notre amour pour cette boisson stimulante se reflète dans chaque tasse que nous servons. Nous nous efforçons d'être des perfectionnistes dans l'industrie du café, en recherchant constamment l'excellence à chaque étape.</p>
-						<p>Notre objectif est de vous offrir une expérience café exceptionnelle, où chaque gorgée vous transporte dans un voyage de saveurs raffinées et d'arômes envoûtants. Nous croyons que le café est bien plus qu'une simple boisson, c'est une passion que nous souhaitons partager avec vous.</p>
-						<!--<p><a href="#" class="btn btn-primary btn-outline">Our History</a></p> -->
+
+				<div class="hero__visual" aria-hidden="true">
+					<div class="hero__halo"></div>
+					<img class="pack pack--back-l" data-depth="0.6" src="images/web/gallery_8.png" alt="">
+					<img class="pack pack--back-r" data-depth="0.9" src="images/web/gallery_6.png" alt="">
+					<img class="pack pack--front" data-depth="1.4" src="images/web/gallery_9.png" alt="">
+					<div class="bean bean--1" data-depth="2.2"></div>
+					<div class="bean bean--2" data-depth="1.8"></div>
+					<div class="bean bean--3" data-depth="2.6"></div>
+
+					<div class="badge" data-depth="0.4">
+						<svg viewBox="0 0 200 200">
+							<defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+							<text><textPath href="#circ">Torréfié à Sfax • Café Tunisien • Depuis toujours • </textPath></text>
+						</svg>
+						<span class="badge__center">☕</span>
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
 
-	<div id="fh5co-featured-menu" class="fh5co-section">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 fh5co-heading animate-box">
-					<h2>Nos Produits</h2>
-					<div class="row">
-						<div class="col-md-6">
-							<p>Découvrez notre sélection exquise de produits qui raviront vos papilles. Nous vous proposons une variété de café fraîchement torréfié, des grains de café provenant des meilleures régions productrices du monde entier. Chaque tasse est un voyage sensoriel unique, offrant des arômes riches, des saveurs équilibrées et une qualité inégalée. Nos cafés sont soigneusement préparés pour révéler tout leur potentiel, et nous sommes fiers de vous offrir une expérience café exceptionnelle à chaque dégustation. Explorez notre menu et laissez-vous séduire par nos délicieux produits, créés avec passion et dévouement.</p>
-						</div>
+			<a href="#apropos" class="hero__scroll" aria-label="Défiler vers le bas">
+				<span></span>
+			</a>
+		</section>
+
+		<!-- ============ MARQUEE ============ -->
+		<div class="marquee" aria-hidden="true">
+			<div class="marquee__track">
+				<span>Café Turc Pur</span><i>✦</i>
+				<span>Café Filtre Mélangé</span><i>✦</i>
+				<span>Café Express Pur</span><i>✦</i>
+				<span class="ar">قهوة الزهراء</span><i>✦</i>
+				<span>Torréfié à Sfax</span><i>✦</i>
+				<span>Qualité Supérieure</span><i>✦</i>
+				<span>Café Turc Pur</span><i>✦</i>
+				<span>Café Filtre Mélangé</span><i>✦</i>
+				<span>Café Express Pur</span><i>✦</i>
+				<span class="ar">قهوة الزهراء</span><i>✦</i>
+				<span>Torréfié à Sfax</span><i>✦</i>
+				<span>Qualité Supérieure</span><i>✦</i>
+			</div>
+		</div>
+
+		<!-- ============ ABOUT ============ -->
+		<section class="section about" id="apropos">
+			<div class="container about__grid">
+				<figure class="about__media reveal">
+					<div class="about__frame">
+						<img src="images/web/story.jpg" alt="Les cafés Ezzahra : Café Pur et Café Mélangé" loading="lazy">
 					</div>
+					<figcaption class="about__stamp">
+						<span class="ar">العادة والعوايد</span>
+						<small>Le goût de la tradition</small>
+					</figcaption>
+				</figure>
+
+				<div class="about__copy">
+					<p class="eyebrow reveal"><span class="eyebrow__line"></span>À propos de nous</p>
+					<h2 class="h2 reveal">Une passion qui se <em>torréfie</em> grain après grain.</h2>
+					<p class="reveal">Notre passion pour le café est indéniable. Nous aimons chaque aspect de ce processus, de la sélection des grains de café de haute qualité à la torréfaction experte qui révèle leurs arômes uniques. Notre amour pour cette boisson stimulante se reflète dans chaque tasse que nous servons. Nous nous efforçons d'être des perfectionnistes dans l'industrie du café, en recherchant constamment l'excellence à chaque étape.</p>
+					<p class="reveal">Notre objectif est de vous offrir une expérience café exceptionnelle, où chaque gorgée vous transporte dans un voyage de saveurs raffinées et d'arômes envoûtants. Nous croyons que le café est bien plus qu'une simple boisson, c'est une passion que nous souhaitons partager avec vous.</p>
+
+					<ol class="steps">
+						<li class="reveal" style="--d:.05s">
+							<span class="steps__icon"><svg viewBox="0 0 24 24"><path d="M12 3c4 2 6 6 6 9a6 6 0 0 1-12 0c0-3 2-7 6-9z"/><path d="M12 6c-1.5 3-1.5 9 0 12"/></svg></span>
+							<div><h3>Sélection</h3><p>Des grains choisis parmi les meilleures régions productrices.</p></div>
+						</li>
+						<li class="reveal" style="--d:.1s">
+							<span class="steps__icon"><svg viewBox="0 0 24 24"><path d="M12 3c2 3-2 4 0 7s-2 4 0 7"/><path d="M5 21h14"/><path d="M7 14c0 4 2 7 5 7s5-3 5-7"/></svg></span>
+							<div><h3>Torréfaction</h3><p>Une danse délicate entre le feu et le temps, à Sfax.</p></div>
+						</li>
+						<li class="reveal" style="--d:.15s">
+							<span class="steps__icon"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1 4H7z"/><path d="M7 7l-1 14h12L17 7"/><path d="M10 12h4"/></svg></span>
+							<div><h3>Emballage</h3><p>Conditionné avec soin pour préserver tous les arômes.</p></div>
+						</li>
+						<li class="reveal" style="--d:.2s">
+							<span class="steps__icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+							<div><h3>Distribution</h3><p>Livré sur tout le territoire tunisien.</p></div>
+						</li>
+					</ol>
 				</div>
-				
-				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
-					<div class="fh5co-item">
-						<img src="images/gallery_9.png" class="img-responsive">
-							<span class="fh5co-price">Café Turc Pur</span>
-							<span class="fh5co-weight">125g</span>
+			</div>
+		</section>
+
+		<!-- ============ PRODUCTS ============ -->
+		<section class="section products" id="produits">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<p class="eyebrow reveal"><span class="eyebrow__line"></span>Nos Produits</p>
+						<h2 class="h2 reveal">Une gamme pour <em>chaque</em> moment.</h2>
+					</div>
+					<p class="section-head__lead reveal">Découvrez notre sélection exquise de café fraîchement torréfié, issu des meilleures régions productrices du monde. Chaque tasse est un voyage sensoriel unique&nbsp;: arômes riches, saveurs équilibrées et une qualité inégalée.</p>
+				</div>
+
+				<div class="product-grid">
+					<article class="product reveal" style="--accent:#c8202f; --tint:#f3e4dc; --d:.0s">
+						<div class="product__stage">
+							<span class="product__ar">قهوة تركية</span>
+							<img src="images/web/gallery_9.png" alt="Paquet Café Turc Pur Ezzahra 125g" loading="lazy">
+						</div>
+						<div class="product__body">
+							<div class="product__meta"><span class="tag">125g</span><span class="product__num">01</span></div>
+							<h3>Café Turc Pur</h3>
 							<p>Un café au caractère unique, torréfié avec soin pour révéler ses arômes intenses et sa rondeur en bouche. Parfait pour vos moments de dégustation.</p>
-					</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
-					<div class="fh5co-item margin_top">
-						<img src="images/gallery_8.png" class="img-responsive">
-						<span class="fh5co-price">Café Filtre Melangé</span>
-						<span class="fh5co-weight">125g</span>
-						<p>Un mélange équilibré, aux saveurs douces et fruitées, idéal pour ceux qui aiment un café subtil mais riche en arômes.</p>
-					</div>
-				</div>
-				<div class="clearfix visible-sm-block visible-xs-block"></div>
-				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
-					<div class="fh5co-item">
-						<img src="images/gallery_7.png" class="img-responsive">
-						<span class="fh5co-price">Café Express Pur</span>
-						<span class="fh5co-weight">1000g</span>
-						<p>Un espresso puissant et aromatique, préparé pour les amateurs de café corsé et savoureux, parfait le matin.</p>
-					</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-6 col-xxs-12 fh5co-item-wrap animate-box">
-					<div class="fh5co-item margin_top">
-						<img src="images/gallery_6.png" class="img-responsive">
-						<span class="fh5co-price">Café Express Pur Qualité supérieur</span>
-						<span class="fh5co-weight">1000g</span>
-						<p>Notre espresso de qualité supérieure, sélectionné et torréfié avec passion, pour un goût intense et une expérience café inoubliable.</p>
-					</div>
+						</div>
+					</article>
+
+					<article class="product reveal" style="--accent:#7a3a8c; --tint:#ece2ef; --d:.08s">
+						<div class="product__stage">
+							<span class="product__ar">قهوة فيلتر</span>
+							<img src="images/web/gallery_8.png" alt="Paquet Café Filtre Mélangé Ezzahra 125g" loading="lazy">
+						</div>
+						<div class="product__body">
+							<div class="product__meta"><span class="tag">125g</span><span class="product__num">02</span></div>
+							<h3>Café Filtre Mélangé</h3>
+							<p>Un mélange équilibré, aux saveurs douces et fruitées, idéal pour ceux qui aiment un café subtil mais riche en arômes.</p>
+						</div>
+					</article>
+
+					<article class="product reveal" style="--accent:#2a2a2a; --tint:#e9e6e1; --d:.16s">
+						<div class="product__stage">
+							<span class="product__ar">إكسبريس</span>
+							<img src="images/web/gallery_7.png" alt="Paquet Café Express Pur Ezzahra 1kg" loading="lazy">
+						</div>
+						<div class="product__body">
+							<div class="product__meta"><span class="tag">1000g</span><span class="product__num">03</span></div>
+							<h3>Café Express Pur</h3>
+							<p>Un espresso puissant et aromatique, préparé pour les amateurs de café corsé et savoureux, parfait le matin.</p>
+						</div>
+					</article>
+
+					<article class="product reveal" style="--accent:#1f5f6b; --tint:#dfeaea; --d:.24s">
+						<div class="product__stage">
+							<span class="product__ar">جودة عالية</span>
+							<img src="images/web/gallery_6.png" alt="Paquet Café Express Pur Qualité supérieure Ezzahra 1kg" loading="lazy">
+						</div>
+						<div class="product__body">
+							<div class="product__meta"><span class="tag">1000g</span><span class="product__num">04</span></div>
+							<h3>Café Express Pur <em>Qualité supérieure</em></h3>
+							<p>Notre espresso de qualité supérieure, sélectionné et torréfié avec passion, pour un goût intense et une expérience café inoubliable.</p>
+						</div>
+					</article>
 				</div>
 			</div>
-		</div>
-	</div>
-	
-	<div id="fh5co-featured-testimony" class="fh5co-section">
-		<div class="container">
-			<div class="row">
-			<div class="col-md-12 fh5co-heading animate-box">
-				<h2>Nos Services</h2>
+		</section>
+
+		<!-- ============ SERVICES / FOUNDER ============ -->
+		<section class="section services" id="services">
+			<div class="container services__grid">
+				<div class="services__video reveal">
+					<video muted loop playsinline preload="none" poster="images/web/story.jpg" data-src="images/ezzahra_video.mp4"></video>
+					<span class="services__live"><i></i>Notre atelier</span>
+				</div>
+
+				<div class="services__copy">
+					<p class="eyebrow reveal"><span class="eyebrow__line"></span>Nos Services</p>
+					<blockquote class="quote reveal">
+						<svg class="quote__mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 12c-7 2-12 8-12 16v8h12V24h-6c0-5 3-8 7-9zm20 0c-7 2-12 8-12 16v8h12V24h-6c0-5 3-8 7-9z"/></svg>
+						<p>Depuis le premier jour, chaque grain de café que nous torréfions raconte une histoire. La torréfaction est pour moi <em>une danse délicate entre le feu et le temps</em>, où se révèlent des arômes capables de réchauffer le cœur et d’éveiller les sens.</p>
+						<p>Chaque paquet que nous préparons emporte avec lui notre passion et notre attention aux détails, afin que chaque gorgée devienne une expérience unique. Au-delà d’un simple café, c’est un moment de partage et de rencontre que je vous offre.</p>
+						<footer>
+							<span class="quote__avatar">MM</span>
+							<cite><strong>Mohamed Mhiri</strong><small>Fondateur, Café Ezzahra</small></cite>
+						</footer>
+					</blockquote>
+				</div>
 			</div>
+		</section>
 
-			<!-- Video -->
-			<div class="col-12 col-md-5 animate-box img-to-responsive" data-animate-effect="fadeInLeft"> 
-				<video class="img-to-responsive" autoplay muted loop playsinline>
-				<source src="images/ezzahra_video.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
+		<!-- ============ CTA BAND ============ -->
+		<section class="cta-band">
+			<div class="container cta-band__inner reveal">
+				<span class="cta-band__ar" aria-hidden="true">أهلا وسهلا</span>
+				<h2>Revendeur, café ou restaurant&nbsp;?<br><em>Parlons-en.</em></h2>
+				<div class="cta-band__actions">
+					<a href="tel:+21674682009" class="btn btn--cream">(216) 74 682 009</a>
+					<a href="#contact" class="btn btn--ghost-light">Écrire un message</a>
+				</div>
 			</div>
+		</section>
 
-			<!-- Text -->
-			<div class="col-12 col-md-7 animate-box" data-animate-effect="fadeInRight">
-			<blockquote>
-				<p>
-				&ldquo;Depuis le premier jour, chaque grain de café que nous torréfions raconte une histoire. 
-				La torréfaction est pour moi une danse délicate entre le feu et le temps, où se révèlent des arômes capables de réchauffer le cœur et d’éveiller les sens. 
-				Chaque paquet que nous préparons emporte avec lui notre passion et notre attention aux détails, 
-				afin que chaque gorgée devienne une expérience unique. 
-				Au-delà d’un simple café, c’est un moment de partage et de rencontre que je vous offre.&rdquo;
-				</p>
-				<p class="author"><cite>&mdash; Mohamed Mhiri, Fondateur</cite></p>
-			</blockquote>
-			</div>
-		</div>
-	</div>
-<!-- contact form -->
-<div id="fh5co-contact" class="fh5co-section animate-box" style="padding-top:20px; padding-bottom:20px;">
-    <div class="container">
-        <!-- Heading -->
-        <div class="row animate-box">
-            <div class="col-md-8 col-md-offset-2 text-center fh5co-heading" style="margin-bottom:0;">
-                <h2>Contactez-nous</h2>
-            </div>
-        </div>
+		<!-- ============ CONTACT ============ -->
+		<section class="section contact" id="contact">
+			<div class="container">
+				<div class="section-head section-head--center">
+					<p class="eyebrow reveal"><span class="eyebrow__line"></span>Contactez-nous<span class="eyebrow__line"></span></p>
+					<h2 class="h2 reveal">Nous serions heureux d’<em>échanger</em> avec vous.</h2>
+				</div>
 
-        <div class="row">
-            <div class="col-md-6 col-sm-12" style="margin-top:20px;">
-                <form action="https://formspree.io/f/mqkoozky" method="POST" id="form-wrap" style="height:100%;" accept-charset="UTF-8"> 
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"> 
-                    <input type="hidden" name="_subject" value="Nouveau message - Café Ezzahra"> 
-                    <div class="row form-group">
-                        <div class="col-md-12">
-                            <label for="name">Votre Nom</label> 
-                            <input type="text" class="form-control" id="name" name="name" required> 
-                        </div>
-                    </div>
-                    <div class="row form-group">
-                        <div class="col-md-12">
-                            <label for="email">Votre Adresse Email</label> 
-                            <input type="email" class="form-control" id="email" name="email" required> 
-                        </div> 
-                    </div> 
-                    <div class="row form-group"> 
-                        <div class="col-md-12"> 
-                            <label for="phone2">Votre Téléphone</label> 
-                            <input type="tel" class="form-control" id="phone2" name="telephone" pattern="^[0-9+()\s\.-]{6,}$" required> 
-                        </div> 
-                    </div> 
-                    <div class="row form-group"> 
-                        <div class="col-md-12"> 
-                            <label for="message">Votre Message</label> 
-                            <textarea id="message" cols="30" rows="3" class="form-control" name="message" required></textarea> 
-                        </div> 
-                    </div> 
-                    <div class="row form-group"> 
-                        <div class="col-md-12"> 
-                            <label for="consent2" style="font-weight: normal;"> 
-                                <input type="checkbox" id="consent2" name="consent" required style="margin-right:6px;"> 
-                                J’accepte que mes données soient utilisées afin d’être recontacté. 
-                            </label> 
-                        </div> 
-                    </div> 
-                    <div class="row form-group">
-                        <div class="col-md-12">
-                            <input type="submit" class="btn btn-primary btn-outline btn-lg" value="Envoyer"> 
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="map-container" style="flex:1;">
-	<iframe 
-		src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3278.6208123071174!2d10.6967326!3d34.7399512!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13002dfc6987687d%3A0x9626ac45d217cd4b!2sSte%20cafe%20Ezzahra!5e0!3m2!1sen!2sde!4v1756246565801!5m2!1sen!2sde" 
-		style="width:100%; height: 300px; border:0;" 
-		allowfullscreen 
-		loading="lazy">
-	</iframe>
-<!--
-</div>
-	<div id="fh5co-blog" class="fh5co-section">
-		<div class="row animate-box"></div>
-			<div class="col-md-8 col-md-offset-2 text-center fh5co-heading animate-box">
-				<h2>Contactez-nous</h2>
-				
-		<div class="container">
-			<div class="shadow-1-strong bg-white my-5 p-5">
-				<div class="contant-section">
-				<div class="row mb-4">
-					<div class="col-md-5" data-aos="fade-left" data-aos-delay="200">
-					<div class="mt-1">
-						<div class="h6"><i class="fas fa-phone pe-2 text-muted" style="width:24px;opacity:0.85;"></i> +4917657978027</div>
-						<div class="h6"><i class="far fa-envelope pe-2 text-muted" style="width:24px;opacity:0.85;"></i> medyousef95@gmail.com</div>
-					</div>
-					<div class="mt-5 d-print-none">
-						<form id="contact-form" action="https://formspree.io/f/mqkoozky" method="POST" accept-charset="UTF-8">
-						<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+				<div class="contact__grid">
+					<form class="form reveal" action="https://formspree.io/f/mqkoozky" method="POST" accept-charset="UTF-8" id="contact-form">
+						<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 						<input type="hidden" name="_subject" value="Nouveau message - Café Ezzahra">
-						<div class="form-outline mb-4">
-							<input type="text" id="name" class="form-control" name="name" required/>
-							<label class="form-label" for="name">Votre Nom</label>
-						</div>
-						<div class="form-outline mb-4">
-							<input type="email" id="email" class="form-control" name="email" required/>
-							<label class="form-label" for="email">Votre Adresse Email</label>
-						</div>
-						<div class="form-outline mb-4">
-							<input type="tel" id="phone" class="form-control" name="telephone" pattern="^[0-9+()\s\.-]{6,}$" required/>
-							<label class="form-label" for="phone">Votre Téléphone</label>
-						</div>
-						<div class="form-outline mb-4">
-							<textarea class="form-control" style="resize: none;" id="message" rows="4" name="message" required></textarea>
-							<label class="form-label" for="message">Votre Message</label>
-						</div>
-						<div class="form-outline mb-4">
-							<label for="consent" style="font-weight: normal; cursor: pointer;">
-								<input type="checkbox" id="consent" name="consent" required style="margin-right:8px;" />
-								J’accepte que mes données soient utilisées afin d’être recontacté.
-							</label>
-						</div>
-						<button class="btn btn-info btn-block mb-4" type="submit">Envoyer</button>
-						<div class="form-status" role="status" aria-live="polite"></div>
-						</form>
-					</div>
-					</div>
-					<div class="col-md-7 d-print-none" data-aos="zoom-in" data-aos-delay="100">
-						<div class="contact-right-blurb">
-							<p>Nous serions heureux d’échanger avec vous. Pour toute question sur nos produits, la distribution ou un devis, envoyez‑nous un message via le formulaire. Nous répondons généralement sous 24 à 48 heures ouvrées.</p>
-						</div>
-						<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d344.62064428677013!2d10.697597378183112!3d34.74041072626335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sde!4v1684543740878!5m2!1sen!2sde" width="500" height="400" style="border:0;width:100%;" allowfullscreen="" loading="lazy"></iframe>
-					</div>
-				</div>
-				</div>
-			</div>
-			<div class="Phone-number">
-				<a href="tel:+21674682009" ><h2><i class="icofont-phone-circle text-lg"></i>+216 74 682 009</h2></a>
-			</div>
-		</div>
-	</div>
--->
 
-	<footer id="fh5co-footer" role="contentinfo" class="fh5co-section">
+						<div class="form__row">
+							<div class="field">
+								<input type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
+								<label for="name">Votre nom</label>
+							</div>
+							<div class="field">
+								<input type="tel" id="phone" name="telephone" placeholder=" " pattern="^[0-9+()\s\.-]{6,}$" autocomplete="tel" required>
+								<label for="phone">Votre téléphone</label>
+							</div>
+						</div>
+						<div class="field">
+							<input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+							<label for="email">Votre adresse email</label>
+						</div>
+						<div class="field">
+							<textarea id="message" name="message" rows="4" placeholder=" " required></textarea>
+							<label for="message">Votre message</label>
+						</div>
+						<label class="check">
+							<input type="checkbox" name="consent" required>
+							<span class="check__box" aria-hidden="true"></span>
+							<span>J’accepte que mes données soient utilisées afin d’être recontacté.</span>
+						</label>
+						<button type="submit" class="btn btn--red btn--block">
+							<span class="btn__label">Envoyer le message</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+						</button>
+						<p class="form__status" role="status" aria-live="polite"></p>
+					</form>
+
+					<div class="contact__side">
+						<div class="info-cards">
+							<div class="info reveal" style="--d:.05s">
+								<span class="info__icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16"/></svg></span>
+								<div><h4>Usine</h4><p>Route de l’aéroport km 4<br>Z.I Oued Chaâbouni, 3071 Sfax</p></div>
+							</div>
+							<div class="info reveal" style="--d:.1s">
+								<span class="info__icon"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1-5H5zM5 10v10h14V10M10 20v-5h4v5"/></svg></span>
+								<div><h4>Magasin</h4><p>112 Avenue Farhat Hached<br>3000 Sfax, Tunisie</p></div>
+							</div>
+							<a class="info info--link reveal" style="--d:.15s" href="tel:+21674682009">
+								<span class="info__icon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+								<div><h4>Téléphone</h4><p>(216) 74 682 009<br><small>Fax : (216) 74 682 159</small></p></div>
+							</a>
+							<a class="info info--link reveal" style="--d:.2s" href="tel:+21622777111">
+								<span class="info__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+								<div><h4>GSM</h4><p>(216) 22 777 111</p></div>
+							</a>
+						</div>
+
+						<div class="map reveal">
+							<iframe
+								title="Carte : Café Ezzahra, Sfax"
+								src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3278.6208123071174!2d10.6967326!3d34.7399512!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13002dfc6987687d%3A0x9626ac45d217cd4b!2sSte%20cafe%20Ezzahra!5e0!3m2!1sen!2sde!4v1756246565801!5m2!1sen!2sde"
+								allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ============ FOOTER ============ -->
+	<footer class="footer">
 		<div class="container">
-				<div class="row row-pb-md">
-					<div class="col-md-4 fh5co-widget">
-						<h4>Café Ezzahra</h4>
-						<p>Société basée à Sfax, Tunisie. Nous importons, torréfions, emballons et distribuons du café sur tout le territoire tunisien.</p>
+			<div class="footer__top">
+				<div class="footer__brand">
+					<a href="#accueil" class="brand brand--lg">
+						<span class="brand__mark"><img src="images/web/logo.png" alt="" width="48" height="48"></span>
+						<span class="brand__name">Café Ezzahra<span class="dot">.</span></span>
+					</a>
+					<p>Société basée à Sfax, Tunisie. Nous importons, torréfions, emballons et distribuons du café sur tout le territoire tunisien.</p>
+					<div class="socials">
+						<a href="https://www.facebook.com/ezzahracoffee.tn/" target="_blank" rel="noopener" aria-label="Facebook">
+							<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z"/></svg>
+						</a>
+						<span class="soon" title="Bientôt" aria-label="Instagram (bientôt)">
+							<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
+						</span>
+						<span class="soon" title="Bientôt" aria-label="TikTok (bientôt)">
+							<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5"/></svg>
+						</span>
 					</div>
-					<div class="col-md-2 col-md-push-1 fh5co-widget">
-						<h4>Liens utiles</h4>
-						<ul class="fh5co-footer-links">
-							<li><a href="#fh5co-header">Accueil</a></li>
-							<li><a href="#fh5co-about">Introduction</a></li>
-							<li><a href="#fh5co-featured-menu">Produits</a></li>
-							<li><a href="#fh5co-featured-testimony">Services</a></li>
-							<li><a href="#fh5co-contact">Contact</a></li>
-						</ul>
-					</div>
-
-					<div class="col-md-2 col-md-push-1 fh5co-widget">
-						<h4>Entreprise</h4>
-						<ul class="fh5co-footer-links">
-							<li>Gérant‑Manager : Mohamed Mhiri</li>
-							<li>Société Café EZZAHRA</li>
-						</ul>
-					</div>
-
-					<div class="col-md-4 col-md-push-1 fh5co-widget">
-						<h4>Coordonnées</h4>
-						<ul class="fh5co-footer-links">
-							<li><strong>Usine :</strong> Route de l’aéroport km 4<br>Z.I Oued Chaâbouni<br>3071 Sfax ‑ Tunisie</li>
-							<li><strong>Magasin :</strong> 112 Avenue Farhat Hached<br>3000 Sfax ‑ Tunisie</li>
-							<li><strong>Tél :</strong> <a href="tel:+21674682009">(216) 74 682 009</a></li>
-							<li><strong>Fax :</strong> (216) 74 682 159</li>
-							<li><strong>GSM :</strong> <a href="tel:+21622777111">(216) 22 777 111</a></li>
-						</ul>
-					</div>
-
 				</div>
 
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						<small class="block">&copy; 2025 Café Ezzahra. Tous droits réservés.</small>
-						<small class="block">Développé par Mohamed Youssef Mhiri</small>
-						<small class="block">Designer : <a href="#" target="_blank" rel="noopener">Mohamed Youssef Mhiri (LinkedIn)</a></small>
-					</p>
-					<p>
-						<ul class="fh5co-social-icons">
-							<li><a href="https://www.facebook.com/ezzahracoffee.tn/" target="_blank" rel="noopener">Facebook</a></li>
-							<li><a href="#" aria-label="Instagram bientôt">Instagram (bientôt)</a></li>
-							<li><a href="#" aria-label="TikTok bientôt">TikTok (bientôt)</a></li>
-						</ul>
-					</p>
+				<div class="footer__col">
+					<h4>Liens utiles</h4>
+					<ul>
+						<li><a href="#accueil">Accueil</a></li>
+						<li><a href="#apropos">À propos</a></li>
+						<li><a href="#produits">Produits</a></li>
+						<li><a href="#services">Services</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</div>
+
+				<div class="footer__col">
+					<h4>Entreprise</h4>
+					<ul>
+						<li>Société Café EZZAHRA</li>
+						<li>Gérant : Mohamed Mhiri</li>
+					</ul>
+				</div>
+
+				<div class="footer__col">
+					<h4>Coordonnées</h4>
+					<ul>
+						<li>Tél : <a href="tel:+21674682009">(216) 74 682 009</a></li>
+						<li>GSM : <a href="tel:+21622777111">(216) 22 777 111</a></li>
+						<li>Fax : (216) 74 682 159</li>
+					</ul>
 				</div>
 			</div>
 
+			<div class="footer__giant" aria-hidden="true">Ezzahra</div>
+
+			<div class="footer__bottom">
+				<small>&copy; <span id="year">2025</span> Café Ezzahra. Tous droits réservés.</small>
+				<small>Conçu &amp; développé par Mohamed Youssef Mhiri</small>
+			</div>
 		</div>
 	</footer>
-	</div>
 
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
+	<a href="#accueil" class="to-top" aria-label="Retour en haut">
+		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+	</a>
 
-	</body>
+	<script src="js/landing.js" defer></script>
+</body>
 </html>
