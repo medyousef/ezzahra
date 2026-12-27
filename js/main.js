@@ -1,381 +1,112 @@
-;(function () {
-	
-	'use strict';
+/* Café Ezzahra */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-	var isMobile = {
-		Android: function() {
-			return navigator.userAgent.match(/Android/i);
-		},
-			BlackBerry: function() {
-			return navigator.userAgent.match(/BlackBerry/i);
-		},
-			iOS: function() {
-			return navigator.userAgent.match(/iPhone|iPad|iPod/i);
-		},
-			Opera: function() {
-			return navigator.userAgent.match(/Opera Mini/i);
-		},
-			Windows: function() {
-			return navigator.userAgent.match(/IEMobile/i);
-		},
-			any: function() {
-			return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() || isMobile.Windows());
-		}
+$('#annee').textContent = new Date().getFullYear();
+
+/* Navigation */
+{
+	const nav = $('#nav');
+	const toggle = $('.nav__toggle');
+	const onScroll = () => nav.classList.toggle('est-fixe', scrollY > 30);
+	addEventListener('scroll', onScroll, { passive: true });
+	onScroll();
+
+	const setMenu = open => {
+		nav.classList.toggle('est-ouvert', open);
+		toggle.setAttribute('aria-expanded', open);
+		toggle.textContent = open ? 'Fermer' : 'Menu';
 	};
-
-	var mobileMenuOutsideClick = function() {
-
-		$(document).click(function (e) {
-	    var container = $("#fh5co-offcanvas, .js-fh5co-nav-toggle");
-	    if (!container.is(e.target) && container.has(e.target).length === 0) {
-
-	    	if ( $('body').hasClass('offcanvas') ) {
-
-    			$('body').removeClass('offcanvas');
-    			$('.js-fh5co-nav-toggle').removeClass('active');
-				
-	    	}
-	    
-	    	
-	    }
-		});
-
-	};
-
-
-	var offcanvasMenu = function() {
-
-		$('#page').prepend('<div id="fh5co-offcanvas" />');
-		$('#page').prepend('<a href="#" class="js-fh5co-nav-toggle fh5co-nav-toggle fh5co-nav-white"><i></i></a>');
-		var clone1 = $('.menu-1 > ul').clone();
-		$('#fh5co-offcanvas').append(clone1);
-		var clone2 = $('.menu-2 > ul').clone();
-		$('#fh5co-offcanvas').append(clone2);
-
-		$('#fh5co-offcanvas .has-dropdown').addClass('offcanvas-has-dropdown');
-		$('#fh5co-offcanvas')
-			.find('li')
-			.removeClass('has-dropdown');
-
-		// Hover dropdown menu on mobile
-		$('.offcanvas-has-dropdown').mouseenter(function(){
-			var $this = $(this);
-
-			$this
-				.addClass('active')
-				.find('ul')
-				.slideDown(500, 'easeOutExpo');				
-		}).mouseleave(function(){
-
-			var $this = $(this);
-			$this
-				.removeClass('active')
-				.find('ul')
-				.slideUp(500, 'easeOutExpo');				
-		});
-
-
-		$(window).resize(function(){
-
-			if ( $('body').hasClass('offcanvas') ) {
-
-    			$('body').removeClass('offcanvas');
-    			$('.js-fh5co-nav-toggle').removeClass('active');
-				
-	    	}
-		});
-	};
-
-
-	var burgerMenu = function() {
-
-		$('body').on('click', '.js-fh5co-nav-toggle', function(event){
-			var $this = $(this);
-
-
-			if ( $('body').hasClass('overflow offcanvas') ) {
-				$('body').removeClass('overflow offcanvas');
-			} else {
-				$('body').addClass('overflow offcanvas');
-			}
-			$this.toggleClass('active');
-			event.preventDefault();
-
-		});
-	};
-
-	var fullHeight = function() {
-
-		if ( !isMobile.any() ) {
-			$('.js-fullheight').css('height', $(window).height());
-			$(window).resize(function(){
-				$('.js-fullheight').css('height', $(window).height());
-			});
-		}
-
-	};
-
-
-
-	var contentWayPoint = function() {
-		var i = 0;
-		$('.animate-box').waypoint( function( direction ) {
-
-			if( direction === 'down' && !$(this.element).hasClass('animated') ) {
-				
-				i++;
-
-				$(this.element).addClass('item-animate');
-				setTimeout(function(){
-
-					$('body .animate-box.item-animate').each(function(k){
-						var el = $(this);
-						setTimeout( function () {
-							var effect = el.data('animate-effect');
-							if ( effect === 'fadeIn') {
-								el.addClass('fadeIn animated animated-fast');
-							} else if ( effect === 'fadeInLeft') {
-								el.addClass('fadeInLeft animated animated-fast');
-							} else if ( effect === 'fadeInRight') {
-								el.addClass('fadeInRight animated animated-fast');
-							} else {
-								el.addClass('fadeInUp animated animated-fast');
-							}
-
-							el.removeClass('item-animate');
-						},  k * 200, 'easeInOutExpo' );
-					});
-					
-				}, 100);
-				
-			}
-
-		} , { offset: '85%' } );
-	};
-
-
-	var dropdown = function() {
-
-		$('.has-dropdown').mouseenter(function(){
-
-			var $this = $(this);
-			$this
-				.find('.dropdown')
-				.css('display', 'block')
-				.addClass('animated-fast fadeInUpMenu');
-
-		}).mouseleave(function(){
-			var $this = $(this);
-
-			$this
-				.find('.dropdown')
-				.css('display', 'none')
-				.removeClass('animated-fast fadeInUpMenu');
-		});
-
-	};
-
-
-	var goToTop = function() {
-
-		$('.js-gotop').on('click', function(event){
-			
-			event.preventDefault();
-
-			$('html, body').animate({
-				scrollTop: $('html').offset().top
-			}, 500, 'easeInOutExpo');
-			
-			return false;
-		});
-
-		$(window).scroll(function(){
-
-			var $win = $(window);
-			if ($win.scrollTop() > 200) {
-				$('.js-top').addClass('active');
-			} else {
-				$('.js-top').removeClass('active');
-			}
-
-			if ( $win.scrollTop() > 100 ) {
-				$('.fh5co-nav').addClass('scrolled');
-			} else {
-				$('.fh5co-nav').removeClass('scrolled');
-			}
-
-		});
-	
-	};
-
-
-	// Loading page
-	var loaderPage = function() {
-		$(".fh5co-loader").fadeOut("slow");
-	};
-
-
-	var counterWayPoint = function() {
-		if ($('#fh5co-counter').length > 0 ) {
-			$('#fh5co-counter').waypoint( function( direction ) {
-										
-				if( direction === 'down' && !$(this.element).hasClass('animated') ) {
-					setTimeout( counter , 400);					
-					$(this.element).addClass('animated');
-				}
-			} , { offset: '90%' } );
-		}
-	};
-
-	var sliderMain = function() {
-		
-	  	$('#fh5co-slider-wrwap .flexslider').flexslider({
-			animation: "fade",
-			slideshowSpeed: 5000,
-			directionNav: true,
-			start: function(){
-				setTimeout(function(){
-					$('.slider-text').removeClass('animated fadeInUp');
-					$('.flex-active-slide').find('.slider-text').addClass('animated fadeInUp');
-				}, 500);
-			},
-			before: function(){
-				setTimeout(function(){
-					$('.slider-text').removeClass('animated fadeInUp');
-					$('.flex-active-slide').find('.slider-text').addClass('animated fadeInUp');
-				}, 500);
-			}
-
-	  	});
-
-	  	$('#fh5co-slider-wrwap .flexslider .slides > li').css('height', $(window).height());	
-	  	$(window).resize(function(){
-	  		$('#fh5co-slider-wrwap .flexslider .slides > li').css('height', $(window).height());	
-	  	});
-
-	  	
-	};
-
-	var parallax = function() {
-		// Disable parallax to avoid scroll jank/flicker on some devices
-		return;
-	};
-
-	var DateTimePickerFunc = function() {
-		if ($('#taskdatetime').length > 0) {
-			$('#taskdatetime').datetimepicker();
-		}
-	}
-
-	var zoomFunc = function() {
-		if ($('.zoomerang').length > 0) {
-	   	// Zoomerang.config({maxHeight:730,maxWidth:900}).listen('.zoomerang');
-
-	   	$('.fh5co-bg-img').each(function(){
-	   		$(this).css('width', '100%');
-	   	});
-	   	Zoomerang
-                .config({
-                    maxHeight: 900,
-                    maxWidth: 800,
-                    bgColor: '#000',
-                    bgOpacity: .85,
-                    onOpen: openCallback,
-                    onClose: closeCallback,
-                    onBeforeOpen: beforeOpenCallback,
-                    onBeforeClose: beforeCloseCallback
-                })
-                .listen('.zoomerang')
-
-            function openCallback (el) {
-                console.log('zoomed in on: ')
-                // console.log(el)
-            }
-
-            function closeCallback (el) {
-                console.log('zoomed out on: ')
-                // console.log(el)
-            }
-
-            function beforeOpenCallback (el) {
-            	console.log('on before zoomed in on:')
-            	// console.log(el)
-            }
-
-            function beforeCloseCallback (el) {
-            	console.log('on before zoomed out on:')
-            	// console.log(el)
-            }
-
-	   }
-	}
-
-	
-	$(function(){
-		// Simple mobile nav toggle
-		$('.nav-toggle').on('click', function(e){
-			e.preventDefault();
-			var $btn = $(this);
-			var $nav = $('.fh5co-nav');
-			var expanded = $btn.attr('aria-expanded') === 'true';
-			$btn.attr('aria-expanded', (!expanded).toString());
-			$nav.toggleClass('open');
-		});
-		$('.menu-1 a').on('click', function(){
-			$('.fh5co-nav').removeClass('open');
-			$('.nav-toggle').attr('aria-expanded','false');
-		});
-
-		// Disabled legacy offcanvas menu in favor of simple toggle
-		contentWayPoint();
-		sliderMain();
-		dropdown();
-		goToTop();
-		loaderPage();
-		counterWayPoint();
-		fullHeight();
-		parallax();
-		DateTimePickerFunc();
-
-		$('.fh5co-bg-img').each(function(){
-   		$(this).css('width', '100%');
-   	});
-		// zoomFunc();
-
-		// Contact form submit via fetch (Formspree)
-		$('#contact-form').on('submit', function(e){
-			e.preventDefault();
-			var $form = $(this);
-			var $status = $form.find('.form-status');
-			var $btn = $form.find('button[type="submit"]');
-			var consentOk = $('#consent').is(':checked');
-			if (!consentOk) {
-				$status.addClass('error').text('Veuillez accepter l\'utilisation de vos données pour être recontacté.');
-				return;
-			}
-			$status.removeClass('success error').text('Envoi en cours…');
-			$btn.prop('disabled', true);
-			var endpoint = $form.attr('action');
-			var data = new FormData(this);
-			fetch(endpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-				.then(function(resp){
-					if (resp.ok) {
-						$form[0].reset();
-						$status.addClass('success').text('Merci, votre message a été envoyé. Nous vous répondrons au plus vite.');
-					} else {
-						return resp.json().then(function(json){
-							throw new Error((json && json.errors && json.errors[0] && json.errors[0].message) || 'Une erreur est survenue.');
-						});
-					}
-				})
-				.catch(function(err){
-					$status.addClass('error').text(err.message || 'Impossible d\'envoyer le message. Veuillez réessayer.');
-				})
-				.finally(function(){
-					$btn.prop('disabled', false);
-				});
-		});
+	toggle.addEventListener('click', () => setMenu(!nav.classList.contains('est-ouvert')));
+	addEventListener('keydown', e => {
+		if (e.key !== 'Escape' || !nav.classList.contains('est-ouvert')) return;
+		setMenu(false);
+		toggle.focus();
 	});
 
+	const links = $$('.nav__links a');
+	links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+	const spy = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+		if (!isIntersecting) return;
+		links.forEach(a => a.hash === `#${target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+	}), { rootMargin: '-45% 0px -50% 0px' });
+	$$('main > section[id]').forEach(s => spy.observe(s));
+}
 
-}());
+/* Film de l'atelier : chargé à l'approche, lu seulement à l'écran, découpé en étapes */
+{
+	const video = $('.atelier video');
+	const bouton = $('.film__bouton');
+	const etapes = $$('.etapes button');
+	const debuts = etapes.map(b => +b.dataset.debut);
+	let enPause = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let image = 0;
+
+	const charger = () => { if (!video.src) video.src = video.dataset.src; };
+	const lire = () => { charger(); video.play().catch(() => {}); };
+
+	const suivre = () => {
+		const t = video.currentTime;
+		etapes.forEach((b, i) => {
+			const fin = debuts[i + 1] ?? (video.duration || Infinity);
+			const avance = Math.min(1, Math.max(0, (t - debuts[i]) / (fin - debuts[i])));
+			b.style.setProperty('--avance', avance);
+			if (t >= debuts[i] && t < fin) b.setAttribute('aria-current', 'step');
+			else b.removeAttribute('aria-current');
+		});
+	};
+	const boucle = () => { suivre(); image = requestAnimationFrame(boucle); };
+
+	video.addEventListener('play', () => { bouton.textContent = 'Pause'; cancelAnimationFrame(image); boucle(); });
+	video.addEventListener('pause', () => { bouton.textContent = 'Lecture'; cancelAnimationFrame(image); });
+	video.addEventListener('seeked', suivre);
+
+	bouton.addEventListener('click', () => {
+		enPause = !video.paused;
+		if (enPause) video.pause(); else lire();
+	});
+
+	etapes.forEach((b, i) => b.addEventListener('click', () => {
+		const aller = () => { video.currentTime = debuts[i] + 0.05; };
+		charger();
+		if (video.readyState) aller();
+		else video.addEventListener('loadedmetadata', aller, { once: true });
+		enPause = false;
+		lire();
+	}));
+
+	const visible = new IntersectionObserver(([e]) => {
+		if (!e.isIntersecting) video.pause();
+		else if (!enPause) lire();
+	}, { threshold: 0.2 });
+	visible.observe(video);
+}
+
+/* Formulaire : envoi sans quitter la page */
+{
+	const form = $('#contact-form');
+	const statut = $('.form__statut');
+	const envoyer = $('button[type=submit]', form);
+	const texte = envoyer.textContent;
+
+	form.addEventListener('submit', async e => {
+		e.preventDefault();
+		if (form.elements._honey.value) return;
+		envoyer.disabled = true;
+		envoyer.textContent = 'Envoi en cours…';
+		statut.className = 'form__statut';
+		statut.textContent = '';
+		try {
+			const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+			if (!res.ok) throw new Error(res.status);
+			form.reset();
+			statut.textContent = 'Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.';
+		} catch {
+			statut.classList.add('erreur');
+			statut.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez-nous au 74 682 009.';
+		} finally {
+			envoyer.disabled = false;
+			envoyer.textContent = texte;
+		}
+	});
+}

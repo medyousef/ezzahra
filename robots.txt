@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cafes-ezzahra.com.tn/sitemap.xml
