@@ -1,0 +1,40 @@
+# Café Ezzahra : réglages du serveur (Apache, OVH)
+
+Options -Indexes
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+	AddType image/webp .webp
+	AddType image/svg+xml .svg
+	AddType font/woff2 .woff2
+	AddType video/mp4 .mp4
+</IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresDefault "access plus 1 hour"
+	ExpiresByType text/html "access plus 0 seconds"
+	ExpiresByType image/webp "access plus 30 days"
+	ExpiresByType image/svg+xml "access plus 30 days"
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+	Header set Referrer-Policy "strict-origin-when-cross-origin"
+	Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# A ACTIVER UNE FOIS LE CERTIFICAT SSL EN PLACE : retirer les # des 5 lignes suivantes.
+# Tout le trafic ira alors vers https://cafes-ezzahra.com.tn
+#RewriteEngine On
+#RewriteCond %{SERVER_PORT} 80 [OR]
+#RewriteCond %{HTTP_HOST} ^www\. [NC]
+#RewriteCond %{REQUEST_URI} !^/\.well-known/
+#RewriteRule ^ https://cafes-ezzahra.com.tn%{REQUEST_URI} [R=301,L]

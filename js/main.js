@@ -1,6 +1,7 @@
 /* Café Ezzahra */
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const marquer = (el, actif, valeur) => actif ? el.setAttribute('aria-current', valeur) : el.removeAttribute('aria-current');
 
 $('#annee').textContent = new Date().getFullYear();
 
@@ -28,7 +29,7 @@ $('#annee').textContent = new Date().getFullYear();
 	links.forEach(a => a.addEventListener('click', () => setMenu(false)));
 	const spy = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
 		if (!isIntersecting) return;
-		links.forEach(a => a.hash === `#${target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+		links.forEach(a => marquer(a, a.hash === `#${target.id}`, 'true'));
 	}), { rootMargin: '-45% 0px -50% 0px' });
 	$$('main > section[id]').forEach(s => spy.observe(s));
 }
@@ -51,8 +52,7 @@ $('#annee').textContent = new Date().getFullYear();
 			const fin = debuts[i + 1] ?? (video.duration || Infinity);
 			const avance = Math.min(1, Math.max(0, (t - debuts[i]) / (fin - debuts[i])));
 			b.style.setProperty('--avance', avance);
-			if (t >= debuts[i] && t < fin) b.setAttribute('aria-current', 'step');
-			else b.removeAttribute('aria-current');
+			marquer(b, t >= debuts[i] && t < fin, 'step');
 		});
 	};
 	const boucle = () => { suivre(); image = requestAnimationFrame(boucle); };
